@@ -2,6 +2,7 @@
 
 #include<iostream>
 #include<cstring>
+// #include<cassert>
 using namespace std;
 
 enum class FieldType { TYPE_INT, TYPE_DOUBLE, TYPE_BOOL, TYPE_STRING };
@@ -34,4 +35,17 @@ public:
     Field(FieldType type, const char* value);
 
     Field(FieldType type);
+
+    // getters :
+
+    FieldType get_field_type();
+    int get_field_size();
+    bool get_is_null();
+
+    int get_value_int();
+    bool get_value_bool();
+    string get_value_string();
+    double get_value_double();
+
+    
 };
