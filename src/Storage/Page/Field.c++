@@ -91,28 +91,74 @@ bool Field::get_value_bool() {
 }
 
 string Field::get_value_string() {
-    return string(this->VALUE_STRING);
+    string str = string(this->VALUE_STRING);
+    return str;
 }
 
 double Field::get_value_double() {
     return this->VALUE_DOUBLE;
 }
 
-
+// void Field::print_field() {
+    
+//     switch (this->field_type) {
+        
+//         case FieldType::TYPE_INT:
+//             cout << left << setw(15) << this->VALUE_INT;
+//             break;
+//         case FieldType::TYPE_BOOL:
+//             cout << left << setw(15) << this->VALUE_BOOL;
+//             break;
+//         case FieldType::TYPE_DOUBLE:
+//             cout << left << setw(15) << this->VALUE_DOUBLE;
+//             break;
+//         case FieldType::TYPE_STRING:
+//             cout << left << setw(15) << this->VALUE_STRING;
+//             break;
+        
+//         default:
+//             break;
+//     }
+// }
 
 int main() {
 
+    cout << "testing field int" << endl;
     {
         FieldType type = FieldType::TYPE_INT;
-        int value_int = 9;
+        int value = 9;
 
-        Field f(type, value_int);
+        Field f(type, value);
+        cout << "field size : " << f.get_field_size() << endl;
+        cout << "field value : " << f.get_value_int() << endl;
 
-        cout << "f size : " << f.get_field_size() << endl;
-        cout << "f value : " << f.get_value_int() << endl;
+        assert(value == f.get_value_int());
+        assert(sizeof(value) == f.get_field_size());
+    }
 
-        // assert(value_int == f.get_value_int());
-        // assert(sizeof(value_int) == f.get_field_size());
+    cout << "testing field double" << endl;
+    {
+        FieldType type = FieldType::TYPE_DOUBLE;
+        double value = 9.1234;
 
+        Field f(type, value);
+        cout << "field size : " << f.get_field_size() << endl;
+        cout << "field value : " << f.get_value_double() << endl;
+
+        assert(value == f.get_value_double());
+        assert(sizeof(value) == f.get_field_size());
+    }
+
+    cout << "testing field string" << endl;
+    {
+        FieldType type = FieldType::TYPE_STRING;
+        const char* value = "SATHWIK";
+
+        Field f(type, value);
+        cout << "field size : " << f.get_field_size() << endl;
+        cout << "field value : " << f.get_value_string() << endl;
+
+        assert(value == f.get_value_string());
+        assert(strlen(value) == f.get_field_size());
     }
 }

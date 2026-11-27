@@ -2,7 +2,8 @@
 
 #include<iostream>
 #include<cstring>
-// #include<cassert>
+#include<cassert>
+#include"iomanip"
 using namespace std;
 
 enum class FieldType { TYPE_INT, TYPE_DOUBLE, TYPE_BOOL, TYPE_STRING };
@@ -47,5 +48,6 @@ public:
     string get_value_string();
     double get_value_double();
 
+    void print_field();
     
 };
