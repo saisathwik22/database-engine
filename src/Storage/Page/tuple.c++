@@ -4,10 +4,11 @@
 
 Tuple::Tuple(vector<Field>fields) {
     // loop over the fields, then push to our vector
+    size = sizeof(is_deleted) + sizeof(size);
 
     for(auto& f : fields) {
         this->fields.push_back(f);
-        this->size += f.get_field_size();
+        this->size += f.get_serialized_size();
     }
 
     this->is_deleted = false;
@@ -26,20 +27,69 @@ vector<Field> Tuple::get_tuple_fields() {
 }
 
 void Tuple::print_tuple() {
-    cout << "--------------------------" << endl;
+    cout << "-----------------" << endl;
     cout << (this->is_deleted ? "DELETED":"FOUND") << endl;
 
     //print each field
     for(auto& f : fields) {
         f.print_field();
     }
-    cout << endl << "--------------------------" << endl;
+    cout << endl << "-----------------" << endl;
 }
 
 void Tuple::mark_as_deleted() {
     this->is_deleted = true;
 }
 
+void Tuple::serialize_tuple(char* buffer) {
+    int offset{0};
+
+    // serialize is_deleted
+    memcpy(buffer + offset, &this->is_deleted, sizeof(is_deleted));
+    offset += sizeof(this->is_deleted);
+
+    // serialize size
+    memcpy(buffer + offset, &this->size, sizeof(size));
+    offset += sizeof(this->size);
+
+    cout << "Size: " << endl;
+    cout << this->size << endl;
+
+    // serialize fields
+    for(auto& f : fields) {
+        f.serialize_field(buffer + offset);
+        offset += f.get_serialized_size();
+    }
+
+}
+
+
+void Tuple::deserialize_tuple(char* buffer) {
+    int offset {0};
+
+    // load is_deleted
+    memcpy(&this->is_deleted, buffer + offset, sizeof(is_deleted));
+    offset += sizeof(this->is_deleted);
+
+    // load the size
+    memcpy(&this->size, buffer + offset, sizeof(size));
+    offset += sizeof(this->size);
+
+    // this->fields.clear();
+
+    cout << this->size << endl;
+
+    // deserialize each field
+    while(offset < size) {
+        Field f(FieldType::TYPE_INT);
+        f.deserialize_field(buffer + offset);
+        offset += f.get_serialized_size();
+
+        fields.push_back(f);
+    }
+}
+
+/*
 int main() {
     vector<Field> fields;
     
@@ -78,4 +128,15 @@ int main() {
     tuple.print_tuple();
     tuple.mark_as_deleted();
     tuple.print_tuple();
+
+    cout << "testing tuple serialization " << endl;
+
+    char* buffer = new char[200];
+    tuple.serialize_tuple(buffer);
+
+    Tuple dummy_tuple({});
+    dummy_tuple.deserialize_tuple(buffer);
+    dummy_tuple.print_tuple();
+
 }
+*/

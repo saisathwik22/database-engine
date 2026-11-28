@@ -26,4 +26,7 @@ public:
 
     void mark_as_deleted();
 
+    void serialize_tuple(char* buffer);
+    void deserialize_tuple(char* buffer);
+
 };

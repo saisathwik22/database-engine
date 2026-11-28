@@ -16,6 +16,12 @@ private:
     // field_type : int, double, string, bool
     FieldType field_type;
 
+    // meta_data
+    bool is_null;
+
+    // size of the field
+    int size{};
+
     // field_value : 
     union {
         int VALUE_INT;
@@ -24,11 +30,7 @@ private:
         const char* VALUE_STRING;
     };
     
-    // meta_data
-    bool is_null;
-
-    // size of the field
-    int size;
+    
 
 public:
     // constructors :
@@ -51,5 +53,9 @@ public:
     double get_value_double();
 
     void print_field();
+    void serialize_field(char* buffer);
+    void deserialize_field(char* buffer);
+
+    int get_serialized_size();
     
 };
